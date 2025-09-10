@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\gamve\\OneDrive\\Desktop\\Entregable\\MegaCine\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{531791DE-8ADE-4EAF-B590-86A142622F0D}|MegaCine\\MegaCine.csproj|c:\\users\\gamve\\onedrive\\desktop\\entregable\\megacine\\megacine\\views\\ranking\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{531791DE-8ADE-4EAF-B590-86A142622F0D}|MegaCine\\MegaCine.csproj|solutionrelative:megacine\\views\\ranking\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{531791DE-8ADE-4EAF-B590-86A142622F0D}|MegaCine\\MegaCine.csproj|c:\\users\\gamve\\onedrive\\desktop\\entregable\\megacine\\megacine\\migrations\\20250906061558_initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{531791DE-8ADE-4EAF-B590-86A142622F0D}|MegaCine\\MegaCine.csproj|solutionrelative:megacine\\migrations\\20250906061558_initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{531791DE-8ADE-4EAF-B590-86A142622F0D}|MegaCine\\MegaCine.csproj|c:\\users\\gamve\\onedrive\\desktop\\entregable\\megacine\\megacine\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{531791DE-8ADE-4EAF-B590-86A142622F0D}|MegaCine\\MegaCine.csproj|solutionrelative:megacine\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_LoginPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\gamve\\OneDrive\\Desktop\\Entregable\\MegaCine\\MegaCine\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeDocumentMoniker": "MegaCine\\Views\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "C:\\Users\\gamve\\OneDrive\\Desktop\\Entregable\\MegaCine\\MegaCine\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeToolTip": "MegaCine\\Views\\Shared\\_LoginPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-05T19:30:43.186Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\gamve\\OneDrive\\Desktop\\Entregable\\MegaCine\\MegaCine\\Views\\Ranking\\Index.cshtml",
+              "RelativeDocumentMoniker": "MegaCine\\Views\\Ranking\\Index.cshtml",
+              "ToolTip": "C:\\Users\\gamve\\OneDrive\\Desktop\\Entregable\\MegaCine\\MegaCine\\Views\\Ranking\\Index.cshtml",
+              "RelativeToolTip": "MegaCine\\Views\\Ranking\\Index.cshtml",
+              "ViewState": "AgIAAKwAAAAAAAAAAAAAwE0BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-08T18:07:51.545Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "20250906061558_Initial.cs",
+              "DocumentMoniker": "C:\\Users\\gamve\\OneDrive\\Desktop\\Entregable\\MegaCine\\MegaCine\\Migrations\\20250906061558_Initial.cs",
+              "RelativeDocumentMoniker": "MegaCine\\Migrations\\20250906061558_Initial.cs",
+              "ToolTip": "C:\\Users\\gamve\\OneDrive\\Desktop\\Entregable\\MegaCine\\MegaCine\\Migrations\\20250906061558_Initial.cs",
+              "RelativeToolTip": "MegaCine\\Migrations\\20250906061558_Initial.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAmwBMAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-06T06:15:58.497Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

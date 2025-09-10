@@ -1,0 +1,334 @@
+﻿@model MegaCine.Models.Pelicula
+
+@{
+    ViewData["Title"] = "Detalles de Película";
+}
+
+<div class="container mt-4">
+    <!-- Mostrar mensajes de alerta -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-4">
+            <!-- Mostrar la imagen -->
+            @if (Model.PosterData != null && Model.PosterData.Length > 0)
+            {
+                <img src="@Url.Action("GetPoster", "Image", new { id = Model.Id })"
+                     class="img-fluid rounded shadow"
+                     alt="Poster de @Model.Titulo"
+                     style="max-height: 400px; object-fit: cover;">
+            }
+            else
+            {
+                <div class="bg-secondary d-flex align-items-center justify-content-center rounded" style="height: 400px;">
+                    <i class="fas fa-film fa-3x text-white"></i>
+                    <span class="text-white ms-2">Sin imagen</span>
+                </div>
+            }
+        </div>
+        <div class="col-md-8">
+            <h1>@Model.Titulo</h1>
+            <p class="text-muted">
+                <i class="fas fa-tag"></i> @Model.Genero •
+                <i class="fas fa-calendar"></i> @Model.AnioLanzamiento •
+                <i class="fas fa-clock"></i> @Model.Duracion min
+            </p>
+
+            <div class="mb-3">
+                <h5><i class="fas fa-user-tie"></i> Director</h5>
+                <p class="ms-3">@Model.Director</p>
+            </div>
+
+            <div class="mb-3">
+                <h5><i class="fas fa-book-open"></i> Sinopsis</h5>
+                <p class="ms-3">@Model.Sinopsis</p>
+            </div>
+
+            <div class="mb-3">
+                <h5><i class="fas fa-star"></i> Calificación</h5>
+                <div class="rating mb-2">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <span class="fa @(i <= Model.CalificacionPromedio ? "fa-star text-warning" : "fa-star-o")" style="font-size: 1.5rem;"></span>
+                    }
+                    <span class="ml-2">@Model.CalificacionPromedio.ToString("0.0") / 5.0</span>
+                </div>
+                <small class="text-muted">
+                    <i class="fas fa-users"></i> (@(Model.Calificaciones?.Count ?? 0) calificaciones)
+                </small>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                @if (User.IsInRole("Administrador") || User.IsInRole("Empleado"))
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
+                }
+                @if (User.IsInRole("Administrador"))
+                {
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </a>
+                }
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver al catálogo
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de calificación -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-star-half-alt"></i> Calificar esta película</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Calificar" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+
+                        <div class="row">
+                            @if (!User.Identity.IsAuthenticated)
+                            {
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label for="nombreUsuario" class="form-label">
+                                            <i class="fas fa-user"></i> ¿Cómo te llamas? (opcional)
+                                        </label>
+                                        <input type="text" class="form-control" id="nombreUsuario" name="nombreUsuario"
+                                               placeholder="Tu nombre o apodo" maxlength="100">
+                                        <small class="form-text text-muted">Aparecerá como "Anónimo" si no lo escribes</small>
+                                    </div>
+                                </div>
+                            }
+
+                            <div class="@(User.Identity.IsAuthenticated ? "col-md-12" : "col-md-6")">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">
+                                        <i class="fas fa-star"></i> Calificación (1-5) *
+                                    </label>
+                                    <div class="rating-input">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="puntuacion"
+                                                       id="puntuacion@(i)" value="@i" required>
+                                                <label class="form-check-label" for="puntuacion@(i)">
+                                                    @for (int j = 1; j <= i; j++)
+                                                    {
+                                                        <span class="fa fa-star text-warning"></span>
+                                                    }
+                                                    (@i)
+                                                </label>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <div class="form-group mb-3">
+                                <label for="comentario" class="form-label">
+                                    <i class="fas fa-comment"></i> Comentario (opcional)
+                                </label>
+                                <textarea class="form-control" id="comentario" name="comentario"
+                                      rows="3" placeholder="¿Qué te pareció la película?" maxlength="500"></textarea>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-info mb-3">
+                                <i class="fas fa-info-circle"></i>
+                                <a asp-area="Identity" asp-page="/Account/Login" class="alert-link">Inicia sesión</a>
+                                para agregar comentarios a tu calificación.
+                            </div>
+                        }
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-paper-plane"></i> Enviar calificación
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Historial de calificaciones -->
+    @if (Model.Calificaciones != null && Model.Calificaciones.Any())
+    {
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-comments"></i> Calificaciones de usuarios
+                            <span class="badge bg-light text-dark">@Model.Calificaciones.Count</span>
+                        </h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            @foreach (var calificacion in Model.Calificaciones.OrderByDescending(c => c.FechaCalificacion))
+                            {
+                                <div class="list-group-item">
+                                    <div class="d-flex w-100 justify-content-between align-items-start">
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <h5 class="mb-0">
+                                                    <i class="fas fa-user-circle"></i>
+                                                    @calificacion.NombreDisplay
+                                                    @if (!string.IsNullOrEmpty(calificacion.UsuarioId))
+                                                    {
+                                                        <span class="badge bg-success ms-2" style="font-size: 0.7rem;">
+                                                            <i class="fas fa-check-circle"></i> Verificado
+                                                        </span>
+                                                    }
+                                                </h5>
+                                                <small class="text-muted">
+                                                    <i class="fas fa-clock"></i>
+                                                    @calificacion.FechaCalificacion.ToString("dd/MM/yyyy HH:mm")
+                                                </small>
+                                            </div>
+
+                                            <div class="rating mb-2">
+                                                @for (int i = 1; i <= 5; i++)
+                                                {
+                                                    <span class="fa @(i <= calificacion.Puntuacion ? "fa-star text-warning" : "fa-star-o")"></span>
+                                                }
+                                                <small class="text-muted ms-2">@calificacion.Puntuacion/5</small>
+                                            </div>
+
+                                            @if (!string.IsNullOrEmpty(calificacion.Comentario))
+                                            {
+                                                <div class="bg-light p-3 rounded mt-2">
+                                                    <p class="mb-0">@calificacion.Comentario</p>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    No hay calificaciones aún. ¡Sé el primero en calificar esta película!
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Styles {
+    <style>
+        .rating-input .form-check-input {
+            display: none;
+        }
+
+        .rating-input .form-check-label {
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .rating-input .form-check-input:checked + .form-check-label {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+        }
+
+        .rating-input .form-check-label:hover {
+            background-color: #f8f9fa;
+        }
+
+        .list-group-item {
+            border-left: none;
+            border-right: none;
+            transition: background-color 0.2s ease;
+        }
+
+            .list-group-item:hover {
+                background-color: #f8f9fa;
+            }
+
+        .btn {
+            margin-bottom: 0.5rem;
+        }
+
+        .card {
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+
+        .rating .fa-star {
+            color: #ffc107;
+        }
+
+        .rating .fa-star-o {
+            color: #dee2e6;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        // Mejora la experiencia de calificación
+        document.addEventListener('DOMContentLoaded', function() {
+            const ratingInputs = document.querySelectorAll('.rating-input .form-check-input');
+            const ratingLabels = document.querySelectorAll('.rating-input .form-check-label');
+
+            ratingInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    // Resaltar la opción seleccionada
+                    ratingLabels.forEach(label => {
+                        label.style.backgroundColor = '';
+                        label.style.border = '1px solid transparent';
+                    });
+
+                    if (this.nextElementSibling) {
+                        this.nextElementSibling.style.backgroundColor = '#fff3cd';
+                        this.nextElementSibling.style.border = '1px solid #ffc107';
+                    }
+                });
+            });
+
+            // Validación del formulario de calificación
+            const form = document.querySelector('form[asp-action="Calificar"]');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    const puntuacion = document.querySelector('input[name="puntuacion"]:checked');
+                    if (!puntuacion) {
+                        e.preventDefault();
+                        alert('Por favor, selecciona una calificación');
+                        return false;
+                    }
+                    return true;
+                });
+            }
+        });
+    </script>
+}

@@ -1,0 +1,130 @@
+@model MegaCine.Models.Pelicula
+
+@{
+    ViewData["Title"] = "Eliminar Película";
+}
+
+<h1>Eliminar Película</h1>
+
+<h3>¿Estás seguro de que quieres eliminar esta película?</h3>
+<div>
+    <h4>Información de la Película</h4>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <dl class="row">
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Titulo)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Titulo)
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Director)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Director)
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Genero)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Genero)
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.AnioLanzamiento)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.AnioLanzamiento)
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Duracion)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Duracion) minutos
+                </dd>
+            </dl>
+        </div>
+
+        <div class="col-md-6">
+            <!-- Mostrar la imagen si existe -->
+            @if (Model.PosterData != null && Model.PosterData.Length > 0)
+            {
+                <div class="text-center mb-3">
+                    <img src="@Url.Action("GetPoster", "Image", new { id = Model.Id })"
+                         alt="Poster de @Model.Titulo"
+                         class="img-fluid rounded" style="max-height: 200px;" />
+                    <p class="text-muted mt-2">Poster actual</p>
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted">
+                    <i class="fas fa-image fa-3x mb-2"></i>
+                    <p>No hay poster disponible</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-12">
+            <dt>@Html.DisplayNameFor(model => model.Sinopsis)</dt>
+            <dd class="mt-2 p-3 bg-light rounded">
+                @Html.DisplayFor(model => model.Sinopsis)
+            </dd>
+        </div>
+    </div>
+
+    <div class="alert alert-warning mt-4">
+        <i class="fas fa-exclamation-triangle"></i>
+        <strong>Advertencia:</strong> Esta acción no se puede deshacer. La película y todas sus calificaciones serán eliminadas permanentemente.
+    </div>
+
+    <form asp-action="Delete" class="mt-4">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Eliminar Permanentemente
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Cancelar y Volver
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <style>
+        .row {
+            margin-bottom: 1rem;
+        }
+
+        dt {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        dd {
+            margin-bottom: 0.5rem;
+        }
+
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+
+        .alert {
+            border-left: 4px solid #ffc107;
+        }
+
+        .btn {
+            margin-right: 0.5rem;
+        }
+    </style>
+}

@@ -1,0 +1,476 @@
+﻿@{
+    ViewData["Title"] = "Inicio - MegaCine";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar Izquierdo - Publicidad Cines Colombia -->
+        <aside class="col-lg-2 d-none d-lg-block">
+            <div class="sticky-top" style="top: 20px;">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0"><i class="fas fa-ticket-alt me-2"></i>Cines en Colombia</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="https://www.cinecolombia.com" target="_blank" class="list-group-item list-group-item-action">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/CineColombia_2019_logo.svg/320px-CineColombia_2019_logo.svg.png" class="rounded me-3" alt="Cine Colombia" style="width: 40px; height: 40px; object-fit: contain;">
+                                    <div>
+                                        <h6 class="mb-0">Cine Colombia</h6>
+                                        <small class="text-muted">20% descuento MegaCine</small>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="https://www.cinemark.com.co" target="_blank" class="list-group-item list-group-item-action">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Cinemark_2015_logo.svg/320px-Cinemark_2015_logo.svg.png" class="rounded me-3" alt="Cinemark" style="width: 40px; height: 40px; object-fit: contain;">
+                                    <div>
+                                        <h6 class="mb-0">Cinemark</h6>
+                                        <small class="text-muted">Promociones especiales</small>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="https://www.royal-films.com" target="_blank" class="list-group-item list-group-item-action">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Royal_Films_logo.svg/320px-Royal_Films_logo.svg.png" class="rounded me-3" alt="Royal Films" style="width: 40px; height: 40px; object-fit: contain;">
+                                    <div>
+                                        <h6 class="mb-0">Royal Films</h6>
+                                        <small class="text-muted">Cartagena, Barranquilla</small>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="https://www.procinal.com" target="_blank" class="list-group-item list-group-item-action">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://procinal.com/wp-content/uploads/2022/10/logo-procinal-color.png" class="rounded me-3" alt="Procinal" style="width: 40px; height: 40px; object-fit: contain;">
+                                    <div>
+                                        <h6 class="mb-0">Procinal</h6>
+                                        <small class="text-muted">Bogotá, Medellín, Cali</small>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-footer text-center bg-light">
+                        <small class="text-muted">Alianzas comerciales</small>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-gift me-2"></i>Promociones</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            <img src="https://procinal.com/wp-content/uploads/2022/10/martes-2x1-home.png" class="img-fluid rounded" alt="Promoción 2x1" style="max-height: 150px;">
+                        </div>
+                        <h6 class="text-center">Martes de 2x1</h6>
+                        <p class="small text-muted text-center">Presenta tu tarjeta de socio MegaCine y disfruta de 2x1 en todos los cines asociados.</p>
+                        <a href="https://www.cinecolombia.com/promociones" target="_blank" class="btn btn-outline-info btn-sm w-100">Ver más promociones</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="col-lg-8 col-12">
+            <!-- Hero Section -->
+            <section class="hero-section bg-dark text-white py-5 mb-5">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h1 class="display-4 fw-bold mb-4">
+                                <i class="fas fa-film text-warning me-3"></i>Bienvenido a MegaCine
+                            </h1>
+                            <p class="lead mb-4">Descubre el mundo del cine con nuestro catálogo exclusivo de películas. Califica, comenta y encuentra tu próxima película favorita.</p>
+                            <div class="d-flex gap-3 flex-wrap">
+                                <a asp-controller="Peliculas" asp-action="Index" class="btn btn-warning btn-lg">
+                                    <i class="fas fa-play-circle me-2"></i>Explorar Catálogo
+                                </a>
+                                @if (!User.Identity.IsAuthenticated)
+                                {
+                                    <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-light btn-lg">
+                                        <i class="fas fa-user-plus me-2"></i>Registrarse
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <img src="~/images/logo/MegaCine.png"
+                                 alt="MegaCine Logo" class="img-fluid" style="max-height: 300px; max-width: 100%;">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section py-5">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold">¿Por qué elegir MegaCine?</h2>
+                        <p class="text-muted">Descubre todas las características que tenemos para ti</p>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="feature-icon mb-3">
+                                        <i class="fas fa-film fa-3x text-primary"></i>
+                                    </div>
+                                    <h4 class="card-title">Catálogo Completo</h4>
+                                    <p class="card-text">Accede a una amplia variedad de películas de todos los géneros y épocas.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="feature-icon mb-3">
+                                        <i class="fas fa-star fa-3x text-warning"></i>
+                                    </div>
+                                    <h4 class="card-title">Sistema de Calificación</h4>
+                                    <p class="card-text">Califica tus películas favoritas y ayuda a otros a descubrir joyas cinematográficas.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="feature-icon mb-3">
+                                        <i class="fas fa-trophy fa-3x text-success"></i>
+                                    </div>
+                                    <h4 class="card-title">Ranking en Tiempo Real</h4>
+                                    <p class="card-text">Mira qué películas son las mejor calificadas por la comunidad.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section bg-light py-5">
+                <div class="container">
+                    <div class="row text-center">
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="stat-item">
+                                <h3 class="display-4 fw-bold text-primary">@ViewData["TotalPeliculas"]</h3>
+                                <p class="text-muted">Películas</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="stat-item">
+                                <h3 class="display-4 fw-bold text-warning">@ViewData["TotalUsuarios"]</h3>
+                                <p class="text-muted">Usuarios</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="stat-item">
+                                <h3 class="display-4 fw-bold text-success">@ViewData["TotalCalificaciones"]</h3>
+                                <p class="text-muted">Calificaciones</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="stat-item">
+                                <h3 class="display-4 fw-bold text-info">@ViewData["PromedioCalificacion"]</h3>
+                                <p class="text-muted">Rating Promedio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top Movies Section -->
+            <section class="top-movies-section py-5">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold">Películas Destacadas</h2>
+                        <a asp-controller="Ranking" asp-action="Index" class="btn btn-outline-primary">
+                            Ver Ranking Completo <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+
+                    <div class="row" id="topMoviesContainer">
+                        <!-- Las películas top se cargarán aquí via JavaScript -->
+                        <div class="col-12 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section class="cta-section bg-primary text-white py-5">
+                <div class="container text-center">
+                    <h2 class="fw-bold mb-3">¿Listo para comenzar?</h2>
+                    <p class="lead mb-4">Únete a nuestra comunidad cinéfila y descubre un mundo de películas</p>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a asp-controller="Peliculas" asp-action="Index" class="btn btn-light btn-lg">
+                            <i class="fas fa-play me-2"></i>Ver Películas
+                        </a>
+                    }
+                    else
+                    {
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-light btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>Crear Cuenta
+                            </a>
+                            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                            </a>
+                        </div>
+                    }
+                </div>
+            </section>
+        </main>
+
+        <!-- Sidebar Derecho - Tráilers -->
+        <aside class="col-lg-2 d-none d-lg-block">
+            <div class="sticky-top" style="top: 20px;">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-play-circle me-2"></i>Nuevos Tráilers</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="https://www.youtube.com/watch?v=U2Qp5pL3ovA" target="_blank" class="list-group-item list-group-item-action">
+                                <div class="position-relative">
+                                    <img src="https://i.ytimg.com/vi/U2Qp5pL3ovA/mqdefault.jpg" class="card-img-top" alt="Tráiler Duna 2" style="height: 140px; object-fit: cover;">
+                                    <div class="position-absolute top-50 start-50 translate-middle">
+                                        <i class="fas fa-play-circle fa-2x text-white opacity-75"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <h6 class="mb-0">Duna: Parte Dos</h6>
+                                    <small class="text-muted">Estreno: 15 Marzo 2024</small>
+                                </div>
+                            </a>
+                            <a href="https://www.youtube.com/watch?v=avz06PDqDbM" target="_blank" class="list-group-item list-group-item-action">
+                                <div class="position-relative">
+                                    <img src="https://i.ytimg.com/vi/avz06PDqDbM/mqdefault.jpg" class="card-img-top" alt="Tráiler Deadpool & Wolverine" style="height: 140px; object-fit: cover;">
+                                    <div class="position-absolute top-50 start-50 translate-middle">
+                                        <i class="fas fa-play-circle fa-2x text-white opacity-75"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <h6 class="mb-0">Deadpool & Wolverine</h6>
+                                    <small class="text-muted">Estreno: 26 Julio 2024</small>
+                                </div>
+                            </a>
+                            <a href="https://www.youtube.com/watch?v=xy8aJw1vYHo" target="_blank" class="list-group-item list-group-item-action">
+                                <div class="position-relative">
+                                    <img src="https://i.ytimg.com/vi/xy8aJw1vYHo/mqdefault.jpg" class="card-img-top" alt="Tráiler Joker 2" style="height: 140px; object-fit: cover;">
+                                    <div class="position-absolute top-50 start-50 translate-middle">
+                                        <i class="fas fa-play-circle fa-2x text-white opacity-75"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <h6 class="mb-0">Joker: Folie à Deux</h6>
+                                    <small class="text-muted">Estreno: 4 Octubre 2024</small>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-footer text-center">
+                        <a href="https://www.youtube.com/user/movieclipsTRAILERS" target="_blank" class="btn btn-outline-success btn-sm">Ver todos los tráilers</a>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="fas fa-fire me-2"></i>Próximos Estrenos</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="https://www.imdb.com/title/tt21692408/" target="_blank" class="text-decoration-none text-dark">Kung Fu Panda 4</a>
+                                <span class="badge bg-primary rounded-pill">8 Mar</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="https://www.imdb.com/title/tt14539740/" target="_blank" class="text-decoration-none text-dark">Godzilla y Kong</a>
+                                <span class="badge bg-primary rounded-pill">12 Abr</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="https://www.imdb.com/title/tt12015594/" target="_blank" class="text-decoration-none text-dark">Furiosa</a>
+                                <span class="badge bg-primary rounded-pill">24 May</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="https://www.imdb.com/title/tt22022452/" target="_blank" class="text-decoration-none text-dark">Inside Out 2</a>
+                                <span class="badge bg-primary rounded-pill">14 Jun</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .cta-section {
+            border-radius: 15px;
+        }
+
+        .movie-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .movie-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            }
+
+        /* Estilos para los sidebars */
+        .sticky-top {
+            z-index: 1000;
+        }
+
+        .list-group-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .position-relative:hover .fa-play-circle {
+            opacity: 1 !important;
+            transform: scale(1.2);
+            transition: all 0.3s ease;
+        }
+
+        /* Mejora en los enlaces */
+        .list-group-item-action:hover {
+            transform: translateX(5px);
+            transition: transform 0.2s ease;
+        }
+
+        .badge:hover {
+            opacity: 0.9;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        // Cargar películas top via AJAX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Primero intentar con el método principal
+            fetch('/Home/GetTopMovies')
+                .then(response => {
+                    if (!response.ok) {
+                        // Si falla, intentar con el método alternativo
+                        return fetch('/Home/GetTopMoviesAlternative');
+                    }
+                    return response;
+                })
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.getElementById('topMoviesContainer');
+                    container.innerHTML = '';
+
+                    // Verificar si hay error o si está vacío
+                    if (data.length === 0 || (data.error) || (data[0] && data[0].error)) {
+                        container.innerHTML = `
+                            <div class="col-12 text-center">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>No hay películas calificadas todavía.
+                                </div>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    data.forEach((movie, index) => {
+                        // Crear estrellas visuales
+                        const starCount = Math.round(movie.promedioCalificacion);
+                        const stars = '⭐'.repeat(starCount);
+                        const emptyStars = '☆'.repeat(5 - starCount);
+
+                        const card = `
+                            <div class="col-md-4 mb-4">
+                                <div class="card movie-card h-100">
+                                    <div class="card-header bg-light">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-${index === 0 ? 'warning' : index === 1 ? 'secondary' : index === 2 ? 'danger' : 'primary'}">
+                                                #${index + 1}
+                                            </span>
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-star me-1"></i>${movie.promedioCalificacion}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">${movie.titulo}</h5>
+                                        <p class="card-text text-muted small">
+                                            <i class="fas fa-user me-1"></i>${movie.director || 'Director no disponible'}
+                                        </p>
+                                        <p class="card-text">
+                                            <small class="text-muted">
+                                                <i class="fas fa-clock me-1"></i>${movie.duracion || 'N/A'} min •
+                                                <i class="fas fa-calendar me-1"></i>${movie.anioLanzamiento} •
+                                                <i class="fas fa-users me-1"></i>${movie.totalCalificaciones || 0} califs.
+                                            </small>
+                                        </p>
+                                        <p class="card-text text-warning mb-2">
+                                            ${stars}${emptyStars}
+                                        </p>
+                                        <p class="card-text">${(movie.sinopsis || '').substring(0, 100)}...</p>
+                                    </div>
+                                    <div class="card-footer bg-transparent">
+                                        <a href="/Peliculas/Details/${movie.id}" class="btn btn-primary btn-sm w-100">
+                                            <i class="fas fa-info-circle me-1"></i>Ver Detalles
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        container.innerHTML += card;
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading top movies:', error);
+                    document.getElementById('topMoviesContainer').innerHTML = `
+                        <div class="col-12 text-center">
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Error al cargar las películas.
+                                <br><small>${error.message}</small>
+                            </div>
+                        </div>
+                    `;
+                });
+        });
+
+        // Función para debug: Verificar qué está devolviendo la API
+        function debugAPI() {
+            fetch('/Home/GetTopMovies')
+                .then(response => response.json())
+                .then(data => console.log('Datos de la API:', data))
+                .catch(error => console.error('Error debug:', error));
+        }
+
+        // Ejecutar debug en consola (opcional)
+        // debugAPI();
+    </script>
+}

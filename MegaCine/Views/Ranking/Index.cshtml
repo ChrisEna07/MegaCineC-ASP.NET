@@ -1,0 +1,334 @@
+﻿@model List<MegaCine.Models.RankingViewModel>
+
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="ranking-container">
+        <h2 class="ranking-title">🎬 Ranking de Películas</h2>
+
+        <table class="table ranking-table">
+            <thead>
+                <tr>
+                    <th>Pelicula</th>
+                    <th>Promedio</th>
+                    <th>Votos</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Titulo</td>
+                        <td>
+                            <span class="star">⭐</span> @item.Promedio.ToString("0.0")
+                        </td>
+                        <td>@item.Votos</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="chart-container">
+            <h3 class="text-center">📊 Estadísticas de Calificaciones</h3>
+            <canvas id="rankingChart"></canvas>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            const ctx = document.getElementById('rankingChart').getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Select(m => m.Titulo))),
+                    datasets: [{
+                        label: 'Promedio de Calificación',
+                        data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Select(m => m.Promedio))),
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.6)',
+                            'rgba(54, 162, 235, 0.6)',
+                            'rgba(255, 206, 86, 0.6)',
+                            'rgba(75, 192, 192, 0.6)',
+                            'rgba(153, 102, 255, 0.6)',
+                            'rgba(255, 159, 64, 0.6)'
+                        ],
+                        borderColor: '#333',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+    }
+}
+else
+{
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 text-center mb-4">
+                <div class="alert alert-warning">
+                    <h4>🔒 Acceso Restringido</h4>
+                    <p>Debes iniciar sesión para ver las estadísticas exclusivas del ranking.</p>
+                    <a href="/Identity/Account/Login" class="btn btn-primary">Iniciar Sesión</a>
+                    <a href="/Identity/Account/Register" class="btn btn-outline-primary ms-2">Registrarse</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Publicidad y Trailers -->
+        <div class="row">
+            <div class="col-md-8 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">🎥 Tráiler Exclusivo - Deadpool & Wolverine</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.youtube.com/embed/73_1biulkYk?autoplay=1&mute=1&controls=1&modestbranding=1&rel=0"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen
+                                    title="Tráiler de Deadpool & Wolverine">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <!-- Publicidad 1 -->
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-body text-center">
+                        <h6>🍿 Combo Mega</h6>
+                        <p class="text-muted small">Palomitas grandes + 2 bebidas + chocolates</p>
+                        <span class="badge bg-danger">$199</span>
+                    </div>
+                </div>
+
+                <!-- Publicidad 2 -->
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-body text-center">
+                        <h6>🎟️ Membresía Gold</h6>
+                        <p class="text-muted small">20% descuento + acumulación de puntos</p>
+                        <span class="badge bg-success">EXCLUSIVO</span>
+                    </div>
+                </div>
+
+                <!-- Publicidad 3 -->
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <h6>📱 App MegaCine</h6>
+                        <p class="text-muted small">Compra tus boletos desde tu celular</p>
+                        <span class="badge bg-info">NUEVO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Próximos Estrenos -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">🎬 Próximos Estrenos</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="text-center">
+                                    <img src="https://image.tmdb.org/t/p/w200/8a6s6lTsmjTqk8zoTpWQ2Lqj8Mf.jpg"
+                                         alt="Deadpool & Wolverine"
+                                         class="img-fluid rounded mb-2"
+                                         style="height: 150px; object-fit: cover;">
+                                    <h6 class="mb-1">Deadpool & Wolverine</h6>
+                                    <p class="text-muted small mb-0">26 Julio 2024</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="text-center">
+                                    <img src="https://image.tmdb.org/t/p/w200/z121dSTR7PY9KxKuvwiIFSYW8rU.jpg"
+                                         alt="Joker: Folie à Deux"
+                                         class="img-fluid rounded mb-2"
+                                         style="height: 150px; object-fit: cover;">
+                                    <h6 class="mb-1">Joker 2</h6>
+                                    <p class="text-muted small mb-0">4 Octubre 2024</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="text-center">
+                                    <img src="https://image.tmdb.org/t/p/w200/t13kLzNrOqODaZYsktGUzwHwuSy.jpg"
+                                         alt="Gladiador 2"
+                                         class="img-fluid rounded mb-2"
+                                         style="height: 150px; object-fit: cover;">
+                                    <h6 class="mb-1">Gladiador 2</h6>
+                                    <p class="text-muted small mb-0">22 Noviembre 2024</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="text-center">
+                                    <img src="https://image.tmdb.org/t/p/w200/5ujLpe4n2GkqtzkeQLaN2G5jJvV.jpg"
+                                         alt="Venom: The Last Dance"
+                                         class="img-fluid rounded mb-2"
+                                         style="height: 150px; object-fit: cover;">
+                                    <h6 class="mb-1">Venom 3</h6>
+                                    <p class="text-muted small mb-0">25 Octubre 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Películas en Cartelera -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">🎭 Ahora en Cartelera</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-2 col-4 mb-3">
+                                <div class="text-center">
+                                    <img src="https://image.tmdb.org/t/p/w200/gPbM0MKZCPcYtZ2bV4gjQkZwsHj.jpg"
+                                         alt="Inside Out 2"
+                                         class="img-fluid rounded mb-2"
+                                         style="height: 120px; object-fit: cover;">
+                                    <p class="small mb-0">Inside Out 2</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2 col-4 mb-3">
+                                <div class="text-center">
+                                    <img src="https://image.tmdb.org/t/p/w200/5mcZoS5SQtH3WMDgBgZojiE3KG2.jpg"
+                                         alt="Bad Boys: Ride or Die"
+                                         class="img-fluid rounded mb-2"
+                                         style="height: 120px; object-fit: cover;">
+                                    <p class="small mb-0">Bad Boys 4</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2 col-4 mb-3">
+                                <div class="text-center">
+                                    <img src="https://image.tmdb.org/t/p/w200/vcl0acAwjFVQhCPEylPm0SsdYWH.jpg"
+                                         alt="A Quiet Place: Day One"
+                                         class="img-fluid rounded mb-2"
+                                         style="height: 120px; object-fit: cover;">
+                                    <p class="small mb-0">Un Lugar en Silencio</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2 col-4 mb-3">
+                                <div class="text-center">
+                                    <img src="https://image.tmdb.org/t/p/w200/f1AQhx6ZfGhPZFTVKgxG91PhEYc.jpg"
+                                         alt="Despicable Me 4"
+                                         class="img-fluid rounded mb-2"
+                                         style="height: 120px; object-fit: cover;">
+                                    <p class="small mb-0">Mi Villano Favorito 4</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2 col-4 mb-3">
+                                <div class="text-center">
+                                    <img src="https://image.tmdb.org/t/p/w200/pQYHouPsDw32FhDLr7E3jmw0WzO.jpg"
+                                         alt="Twisters"
+                                         class="img-fluid rounded mb-2"
+                                         style="height: 120px; object-fit: cover;">
+                                    <p class="small mb-0">Twisters</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2 col-4 mb-3">
+                                <div class="text-center">
+                                    <img src="https://image.tmdb.org/t/p/w200/6SEqa8OWoT5ebdnKkwUMyqaZ2hZ.jpg"
+                                         alt="The Bikeriders"
+                                         class="img-fluid rounded mb-2"
+                                         style="height: 120px; object-fit: cover;">
+                                    <p class="small mb-0">The Bikeriders</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .card {
+            transition: transform 0.2s;
+            border: none;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            }
+
+        .badge {
+            font-size: 0.7em;
+        }
+
+        .ratio-16x9 {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .img-fluid {
+            transition: transform 0.3s ease;
+        }
+
+            .img-fluid:hover {
+                transform: scale(1.05);
+            }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: none;
+            border-radius: 15px;
+        }
+
+        /* Efecto de carga suave para el video */
+        iframe {
+            transition: opacity 0.5s ease;
+        }
+    </style>
+
+    <!-- Script para mejorar la experiencia de autoplay -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const iframe = document.querySelector('iframe');
+            if (iframe) {
+                // Asegurar que el iframe se cargue correctamente
+                iframe.onload = function() {
+                    iframe.style.opacity = '1';
+                };
+                iframe.style.opacity = '0.9';
+            }
+        });
+    </script>
+}
